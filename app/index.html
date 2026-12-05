@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fbfbf9" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>中英转换</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-inner">
+      <div class="brand">中英转换</div>
+      <nav class="tabs">
+        <button data-view="express">表达</button>
+        <button data-view="read">阅读</button>
+        <button data-view="rules">规律</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 表达：你的语料库原话 → 地道英文 -->
+    <section id="view-express" class="view">
+      <div class="meta-row">
+        <div class="filter-bar">
+          <select id="ex-filter" class="stage-select" aria-label="按关卡筛选"></select>
+          <span id="ex-count" class="count"></span>
+        </div>
+        <div class="pager">
+          <button id="ex-rand" class="rand-btn" title="随机抽一句">随机</button>
+          <button id="ex-prev" aria-label="上一句">‹</button>
+          <button id="ex-next" aria-label="下一句">›</button>
+        </div>
+      </div>
+
+      <p id="ex-source" class="label"></p>
+      <h1 id="ex-cn" class="cn-big"></h1>
+
+      <button id="ex-reveal" class="btn-primary">显示英文</button>
+      <p id="ex-reveal-hint" class="hint">先在心里说一遍，再点开对照</p>
+
+      <div id="ex-answer" hidden>
+        <p id="ex-en" class="en-big"></p>
+        <p id="ex-spine" class="spine"></p>
+
+        <div class="section">
+          <div class="section-head">
+            <span class="label">语序对比</span>
+            <div class="seg" id="ex-lang">
+              <button data-lang="cn">中文</button>
+              <button data-lang="en">英文</button>
+            </div>
+          </div>
+          <div id="ex-track" class="track"></div>
+          <p id="ex-chip-note" class="note"></p>
+          <div class="legend">
+            <span><i class="sw main"></i>主干</span>
+            <span><i class="sw part"></i>修饰 / 降级</span>
+            <span><i class="sw add"></i>英文新增</span>
+            <span><i class="sw drop"></i>英文去掉</span>
+          </div>
+        </div>
+
+        <details id="ex-more" class="fold">
+          <summary>同类扩展</summary>
+          <div id="ex-more-body" class="more-list"></div>
+        </details>
+
+        <details id="ex-why" class="fold">
+          <summary>为什么这样转</summary>
+          <div id="ex-why-body"></div>
+        </details>
+
+        <div class="related">
+          <span class="label">相关规律</span>
+          <span id="ex-rules" class="links"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 阅读：英文长难句骨架拆解 -->
+    <section id="view-read" class="view" hidden>
+      <div class="meta-row">
+        <span id="rd-count" class="count"></span>
+        <div class="pager">
+          <button id="rd-rand" class="rand-btn" title="随机抽一句">随机</button>
+          <button id="rd-prev" aria-label="上一句">‹</button>
+          <button id="rd-next" aria-label="下一句">›</button>
+        </div>
+      </div>
+
+      <p class="label">英文原句</p>
+      <p id="rd-en" class="rd-en"></p>
+      <div id="rd-steps" class="seg seg-steps"></div>
+
+      <p class="label">意思</p>
+      <p id="rd-cn" class="cn-mid"></p>
+
+      <details class="fold">
+        <summary>读懂的关键</summary>
+        <dl class="why">
+          <dt>要点</dt><dd id="rd-tip"></dd>
+          <dt>误读</dt><dd id="rd-wrong"></dd>
+        </dl>
+      </details>
+    </section>
+
+    <!-- 规律：动态生长的中英差异总表 -->
+    <section id="view-rules" class="view" hidden>
+      <div class="rules-layout">
+        <nav id="rule-list" class="rule-list"></nav>
+        <article id="rule-detail" class="rule-detail"></article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="keys" class="keys"></footer>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
