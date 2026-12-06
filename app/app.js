@@ -13,10 +13,11 @@
   const $$ = (s) => Array.from(document.querySelectorAll(s));
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const rule = (id) => C.rules.find((r) => r.id === id);
-  const fmtCn = (s) => {
-    const m = String(s || "").match(/^(.*?)（([^）]+)）$/);
-    return m ? `${esc(m[1])}<span class="ex-tag">${esc(m[2])}</span>` : esc(s);
-  };
+  const fmtMd = (s) =>
+    esc(s)
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/\*([^*]+)\*/g, "<em>$1</em>");
 
   const S = {
     view: "express",
@@ -81,7 +82,6 @@
     S.ex = (i + C.express.length) % C.express.length;
     S.open = false;
     S.lang = "cn";
-    $("#ex-more").open = false;
     $("#ex-why").open = false;
   }
 
@@ -123,16 +123,6 @@
     $("#ex-en").textContent = it.en;
     $("#ex-spine").textContent = it.spine;
     renderChips(false);
-
-    const moreWrap = $("#ex-more");
-    if (it.more && it.more.length) {
-      moreWrap.hidden = false;
-      $("#ex-more-body").innerHTML = it.more
-        .map((m) => `<div class="ex-item"><p class="ex-cn">${fmtCn(m.cn)}</p><p class="ex-en">${esc(m.en)}</p></div>`)
-        .join("");
-    } else {
-      moreWrap.hidden = true;
-    }
 
     $("#ex-why-body").innerHTML = `
       <dl class="why">
@@ -239,28 +229,85 @@
       )
       .join("");
 
-    const r = rule(S.rule);
+    const rIdx = C.rules.findIndex((x) => x.id === S.rule);
+    const r = C.rules[rIdx] || C.rules[0];
+    const prevR = C.rules[(rIdx - 1 + C.rules.length) % C.rules.length];
+    const nextR = C.rules[(rIdx + 1) % C.rules.length];
     const st = C.stages.find((s) => s.id === r.stage);
     const linked = C.express.map((e, i) => ({ e, i })).filter((x) => x.e.rules.includes(r.id));
-    const exList = r.examples || (r.ex ? [r.ex] : []);
+    const exList = r.examples || [];
+
+    const tableHtml = r.table
+      ? `<section class="block">
+          <h3>核心对比</h3>
+          <div class="table-wrap">
+            <table class="rule-table">
+              <thead><tr>${r.table.headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+              <tbody>${r.table.rows
+                .map((row) => `<tr>${row.map((cell) => `<td>${fmtMd(cell)}</td>`).join("")}</tr>`)
+                .join("")}</tbody>
+            </table>
+          </div>
+          ${r.table.summary ? `<p class="table-summary">${fmtMd(r.table.summary)}</p>` : ""}
+        </section>`
+      : "";
+
+    const readingHtml = r.reading
+      ? `<section class="block">
+          <h3>阅读时怎么反推</h3>
+          <p>${fmtMd(r.reading.rule)}</p>
+          <div class="read-box">
+            <p class="read-box-en">${fmtMd(r.reading.en)}</p>
+            <p class="read-box-cn">${esc(r.reading.cn)}</p>
+          </div>
+        </section>`
+      : "";
+
+    const rememberHtml =
+      r.remember && r.remember.length
+        ? `<section class="block">
+            <h3>记住</h3>
+            <ul class="remember-list">${r.remember.map((item) => `<li>${fmtMd(item)}</li>`).join("")}</ul>
+          </section>`
+        : "";
 
     $("#rule-detail").innerHTML = `
       <p class="rule-stage">${esc(st.name)} · ${r.num}</p>
       <h1 class="rule-title">${esc(r.short)}</h1>
-      <p class="spine">${esc(r.spine)}</p>
-      <section class="block"><h3>为什么</h3><p>${esc(r.why)}</p></section>
-      <section class="block"><h3>怎么转</h3><p>${esc(r.how)}</p></section>
-      <section class="block"><h3>例句与扩展</h3>${exList
-        .map((x) => `<div class="ex-item"><p class="ex-cn">${fmtCn(x.cn)}</p><p class="ex-en">${esc(x.en)}</p></div>`)
-        .join("")}</section>
+      <p class="spine">${fmtMd(r.spine)}</p>
+      <section class="block"><h3>为什么</h3><p>${fmtMd(r.why)}</p></section>
+      ${tableHtml}
+      <section class="block">
+        <h3>你的原话实例（${exList.length} 例）</h3>
+        <div class="ex-list">
+          ${exList
+            .map(
+              (x, idx) => `
+            <div class="ex-card">
+              <span class="ex-idx">${String(idx + 1).padStart(2, "0")}</span>
+              <div class="ex-body">
+                <p class="ex-cn">${esc(x.cn)}</p>
+                <p class="ex-en">${fmtMd(x.en)}</p>
+                ${x.note ? `<p class="ex-note">${fmtMd(x.note)}</p>` : ""}
+              </div>
+            </div>`
+            )
+            .join("")}
+        </div>
+      </section>
+      ${readingHtml}
+      ${rememberHtml}
       ${
         linked.length
-          ? `<section class="block"><h3>去练习</h3>${linked
+          ? `<section class="block"><h3>去表达页拆词块练习</h3>${linked
               .map((x) => `<button class="practice" data-ex="${x.i}">${esc(x.e.cn)}<span>→</span></button>`)
               .join("")}</section>`
           : ""
       }
-      ${r.note ? `<p class="note-file">完整笔记：核心规律笔记/${esc(r.note)}.md</p>` : ""}`;
+      <div class="rule-nav">
+        <button data-rule="${prevR.id}">← ${prevR.num} ${esc(prevR.short)}</button>
+        <button data-rule="${nextR.id}">${nextR.num} ${esc(nextR.short)} →</button>
+      </div>`;
   }
 
   function stepRule(d) {
@@ -268,6 +315,7 @@
     S.rule = C.rules[(i + d + C.rules.length) % C.rules.length].id;
     renderRules();
     saveHash();
+    window.scrollTo(0, 0);
   }
 
   // ---------- 网址记住位置 ----------

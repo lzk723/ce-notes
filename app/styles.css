@@ -129,44 +129,102 @@ main.wide { max-width: 980px; }
 .seg-steps { margin-bottom: 52px; }
 .cn-mid { font-size: 20px; font-weight: 500; line-height: 1.7; margin-bottom: 44px; }
 
-/* 规律 */
-.rules-layout { display: grid; grid-template-columns: 210px 1fr; gap: 64px; }
-.rule-list { position: sticky; top: 96px; align-self: start; max-height: calc(100vh - 120px); overflow-y: auto; }
+/* 规律（完整阅读视图） */
+.rules-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 60px; }
+.rule-list { position: sticky; top: 88px; align-self: start; max-height: calc(100vh - 110px); overflow-y: auto; padding-right: 4px; }
 .group { margin-bottom: 22px; }
 .group-title { font-size: 12px; color: var(--mute); letter-spacing: 0.04em; margin-bottom: 6px; padding-left: 10px; }
 .rule-item { display: flex; gap: 10px; width: 100%; text-align: left; padding: 6px 10px; border-radius: 8px; font-size: 14px; color: var(--ink2); }
 .rule-item:hover { background: var(--soft); }
 .rule-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 500; }
-.rule-item .num { width: 20px; color: var(--mute); font-variant-numeric: tabular-nums; }
+.rule-item .num { width: 20px; color: var(--mute); font-variant-numeric: tabular-nums; flex-shrink: 0; }
 .rule-item.active .num { color: var(--accent); }
 
 .rule-stage { font-size: 13px; color: var(--mute); }
-.rule-title { font-size: 30px; font-weight: 600; margin: 6px 0 22px; }
-.rule-detail .spine { margin-bottom: 8px; }
-.block { margin-top: 36px; }
-.block h3 { font-size: 12px; font-weight: 500; color: var(--mute); letter-spacing: 0.08em; margin-bottom: 8px; }
-.block p { font-size: 15.5px; }
-.ex-item + .ex-item { margin-top: 20px; padding-top: 18px; border-top: 1px dashed var(--line); }
-.ex-cn { font-size: 16.5px !important; font-weight: 600; }
-.ex-tag { font-size: 12px; font-weight: 400; color: var(--mute); margin-left: 6px; }
-.ex-en { font-size: 15.5px !important; color: var(--accent); margin-top: 3px; }
-.more-list { margin-top: 16px; }
+.rule-title { font-size: 30px; font-weight: 600; margin: 6px 0 20px; line-height: 1.35; }
+.rule-detail .spine { font-size: 16.5px; color: var(--ink); font-weight: 500; margin-bottom: 12px; }
+.block { margin-top: 40px; }
+.block h3 { font-size: 12.5px; font-weight: 600; color: var(--mute); letter-spacing: 0.08em; margin-bottom: 12px; }
+.block > p { font-size: 15.5px; line-height: 1.75; color: var(--ink2); }
+
+/* 规律对比表 */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.rule-table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.6; }
+.rule-table th {
+  text-align: left; font-size: 12.5px; font-weight: 600; color: var(--mute);
+  background: #f7f6f2; padding: 10px 14px; border-bottom: 1px solid var(--line);
+}
+.rule-table td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink2); }
+.rule-table th:first-child, .rule-table td:first-child { white-space: nowrap; }
+.rule-table tr:last-child td { border-bottom: 0; }
+.rule-table td:last-child { color: var(--ink); }
+.rule-table strong { color: var(--accent); font-weight: 600; }
+.table-summary { margin-top: 12px; font-size: 14.5px !important; color: var(--ink) !important; font-weight: 500; }
+
+/* 10 条个人原话实例列表 */
+.ex-list { display: flex; flex-direction: column; }
+.ex-card {
+  display: grid; grid-template-columns: 28px 1fr; gap: 10px;
+  padding: 18px 0; border-bottom: 1px dashed var(--line);
+}
+.ex-card:first-child { padding-top: 6px; }
+.ex-card:last-child { border-bottom: 0; padding-bottom: 0; }
+.ex-idx { font-size: 12.5px; color: var(--mute); font-variant-numeric: tabular-nums; padding-top: 3px; }
+.ex-cn { font-size: 16.5px; font-weight: 600; color: var(--ink); line-height: 1.55; }
+.ex-en { font-size: 15.5px; color: var(--accent); margin-top: 5px; line-height: 1.55; }
+.ex-en strong { font-weight: 700; background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+.ex-en em { font-style: normal; border-bottom: 1px dashed rgba(47, 75, 209, 0.45); }
+.ex-note {
+  font-size: 14px; color: var(--ink2); margin-top: 7px; line-height: 1.6;
+  padding-left: 10px; border-left: 2px solid var(--line);
+}
+
+/* 阅读解码块与记忆要点 */
+.read-box {
+  margin-top: 12px; padding: 14px 16px; border-radius: 10px;
+  background: #fff; border: 1px solid var(--line);
+}
+.read-box-en { font-size: 15px; color: var(--ink); line-height: 1.65; }
+.read-box-en strong { color: var(--accent); font-weight: 600; }
+.read-box-en em { font-style: normal; color: var(--ink2); border-bottom: 1px dashed #c8cad0; }
+.read-box-cn { font-size: 14px; color: var(--ink2); margin-top: 6px; line-height: 1.6; }
+
+.remember-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.remember-list li {
+  position: relative; padding-left: 16px; font-size: 15px; line-height: 1.7; color: var(--ink2);
+}
+.remember-list li::before {
+  content: "•"; position: absolute; left: 2px; color: var(--accent); font-weight: 700;
+}
+.remember-list strong { color: var(--ink); font-weight: 600; }
+.remember-list code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13.5px; background: var(--accent-soft); color: var(--accent);
+  padding: 1px 6px; border-radius: 4px;
+}
 
 .practice {
-  display: flex; justify-content: space-between; width: 100%; text-align: left;
-  padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; text-align: left;
+  padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--ink2);
 }
 .practice:hover { color: var(--accent); }
-.practice span { color: var(--mute); }
-.note-file { margin-top: 44px; font-size: 12px; color: var(--mute); }
+.practice span { color: var(--mute); flex-shrink: 0; }
+
+.rule-nav {
+  margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; gap: 16px;
+}
+.rule-nav button { font-size: 14px; color: var(--ink2); padding: 6px 0; }
+.rule-nav button:hover { color: var(--accent); }
 
 .keys { padding: 16px 24px 40px; text-align: center; font-size: 12px; color: var(--mute); }
 
 @media (max-width: 760px) {
-  main { padding-top: 40px; }
+  main { padding-top: 36px; }
   .cn-big { font-size: 24px; }
   .en-big { font-size: 20px; }
+  .rule-title { font-size: 25px; }
   .rules-layout { grid-template-columns: 1fr; gap: 32px; }
-  .rule-list { position: static; max-height: none; }
+  .rule-list { position: static; max-height: none; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
   .keys { display: none; }
 }
