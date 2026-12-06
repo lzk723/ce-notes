@@ -367,6 +367,504 @@ window.CONTENT = {
         { k: "r", t: "rather than", r: "add", n: "取舍对比路标。" },
         { k: "f", t: "be locked down like a house foundation.", r: "part", n: "平行对比分支。" }
       ]
+    },
+    {
+      id: "S13",
+      source: "微信原话 · “把”字句翻转",
+      cn: "我先把这个改好。",
+      en: "Let me get this fixed first.",
+      spine: "扔掉“把”字，用 get + 宾语 + 过去分词（fixed）表达“把某物弄好”。",
+      trap: "I first take this change good.",
+      why: {
+        cn: "中文靠“把”把宾语提到前面，句尾加结果字“好”。",
+        en: "英文恢复动宾顺序，用 get sth. done / fixed 精准表达处置完成的状态。",
+        key: "“把……弄好/改好”，直接套 get this fixed / sorted。"
+      },
+      more: [
+        { cn: "我把桌子收拾干净了。", en: "I got the desk cleaned up." },
+        { cn: "可以把梯子连上。", en: "You can turn the VPN on." }
+      ],
+      rules: ["P19", "P09"],
+      cnBlocks: [
+        { k: "me", t: "我先", r: "main", n: "主动揽活的自然起手：Let me … first。" },
+        { k: "ba", t: "把这个", r: "drop", n: "扔掉“把”字，this 挪回动词后面。" },
+        { k: "v", t: "改好", r: "main", n: "get + this + fixed（使它处于改好的状态）。" }
+      ],
+      enBlocks: [
+        { k: "me", t: "Let me", r: "main", n: "“我来……”最自然的口语起手。" },
+        { k: "v", t: "get this fixed", r: "main", n: "get + 宾语 + 过去分词，专治中文“把……弄好”。" },
+        { k: "f", t: "first.", r: "part", n: "“先”放在句尾。" }
+      ]
+    },
+    {
+      id: "S14",
+      source: "微信原话 · “把”字句加介词",
+      cn: "把秋裤穿上了，真暖和。",
+      en: "I put my thermal pants on — so warm.",
+      spine: "补上省掉的“我”，扔掉“把”字，结果字“上”变成空间介词 on。",
+      trap: "Put on thermal pants, very warm.",
+      why: {
+        cn: "省掉主语“我”，用“把……穿上了”强调已经穿在身上的结果。",
+        en: "补齐主语 I，动词 put + 衣物 + 接触介词 on。",
+        key: "穿戴用 put … on，脱下用 take … off。"
+      },
+      more: [
+        { cn: "这次把你那个手机带上。", en: "Bring your other phone along this time." },
+        { cn: "出门前记得把空调关掉。", en: "Remember to turn the AC off before leaving." }
+      ],
+      rules: ["P19", "P04", "P10"],
+      cnBlocks: [
+        { k: "ba", t: "把秋裤", r: "part", n: "去掉“把”，放到 put 后面：my thermal pants。" },
+        { k: "v", t: "穿上了", r: "main", n: "补齐主语 I，用 put … on。" },
+        { k: "w", t: "真暖和", r: "part", n: "口语感叹直接接 — so warm / nice and warm。" }
+      ],
+      enBlocks: [
+        { k: "s", t: "I", r: "add", n: "补全中文省略的主语（否则像祈使句命令别人穿）。" },
+        { k: "v", t: "put my thermal pants on", r: "main", n: "动词 + 宾语 + 介词 on。" },
+        { k: "w", t: "— so warm.", r: "part", n: "简洁口语评价。" }
+      ]
+    },
+    {
+      id: "S15",
+      source: "微信原话 · 连动加“把”字句",
+      cn: "你先进去把语言改了。",
+      en: "Go inside first and switch the language.",
+      spine: "两个连贯指令用 and 并列；“把语言改了”直接恢复动宾 switch the language。",
+      trap: "You first go in take language change.",
+      why: {
+        cn: "“进去”和“把语言改了”两个动作紧挨着连说。",
+        en: "祈使句省掉 you，用 and 连接两个动作，去掉“把”字。",
+        key: "切换语言/模式用 switch，比 change 更贴切。"
+      },
+      more: [
+        { cn: "你把那一碗都吃完了？", en: "Did you finish that whole bowl?" },
+        { cn: "这把打完就不打了。", en: "I'm calling it quits after this round." }
+      ],
+      rules: ["P19", "P05"],
+      cnBlocks: [
+        { k: "in", t: "你先进去", r: "main", n: "祈使句：Go inside first。" },
+        { k: "sw", t: "把语言改了", r: "main", n: "去掉“把”，恢复动宾：switch the language。" }
+      ],
+      enBlocks: [
+        { k: "in", t: "Go inside first", r: "main", n: "第一个动作。" },
+        { k: "and", t: "and", r: "add", n: "连接先后两个动作。" },
+        { k: "sw", t: "switch the language.", r: "main", n: "动宾结构替代“把”字句。" }
+      ]
+    },
+    {
+      id: "S16",
+      source: "微信原话 · 程度补语与单连词",
+      cn: "因为我在改代码，所以额度耗得快。",
+      en: "My quota drains fast because I'm editing code.",
+      spine: "结论“额度耗得快”先说，“耗得快”直接用动词加副词 drains fast，去掉多余的“所以”。",
+      trap: "Because I am changing code, so the quota consumes fast.",
+      why: {
+        cn: "“因为……所以”成对出现，且用“耗得快”带出程度。",
+        en: "结论先行，保留一个 because；电量/额度消耗快地道词是 drain fast。",
+        key: "电量、精力、额度消耗快，首选 drain fast。"
+      },
+      more: [
+        { cn: "开着导航手机掉电特别快。", en: "Running GPS drains my battery super fast." },
+        { cn: "最近任务多，时间过得真快。", en: "Time flies lately with so much going on." }
+      ],
+      rules: ["P20", "P07", "P16"],
+      cnBlocks: [
+        { k: "why", t: "因为我在改代码", r: "part", n: "原因从句挪到句尾：because I'm editing code。" },
+        { k: "so", t: "所以", r: "drop", n: "有了 because 绝不再加 so。" },
+        { k: "m", t: "额度耗得快", r: "main", n: "主句结论先说：My quota drains fast。" }
+      ],
+      enBlocks: [
+        { k: "m", t: "My quota drains fast", r: "main", n: "主干结论先行，fast 直接跟在动词后。" },
+        { k: "why", t: "because I'm editing code.", r: "part", n: "唯一连词 because 引导原因。" }
+      ]
+    },
+    {
+      id: "S17",
+      source: "微信原话 · “得”字结果补语",
+      cn: "吓得我不敢拍了。",
+      en: "It scared me so much I didn't dare take another shot.",
+      spine: "补上主语 It；中文“吓得……”是结果补语，转英文用 so much (that) 引出结果。",
+      trap: "Scared me don't dare shoot.",
+      why: {
+        cn: "无主语起手，动词“吓”后直接用“得”挂出整句结果。",
+        en: "补上指代那件事的 It，用 scared me so much 搭桥引出结果分句。",
+        key: "“……得（引发某结果）”，用 so … (that) …。"
+      },
+      more: [
+        { cn: "刚才最严重的时候也给我吓一跳。", en: "It gave me quite a scare at its worst just now." },
+        { cn: "昨晚困得我睁不开眼。", en: "I was so sleepy last night I could barely keep my eyes open." }
+      ],
+      rules: ["P20", "P01"],
+      cnBlocks: [
+        { k: "sc", t: "吓得我", r: "main", n: "补齐主语 It，用 so much 连接结果：It scared me so much。" },
+        { k: "da", t: "不敢拍了", r: "part", n: "结果从句（口语省掉 that）：I didn't dare take another shot。" }
+      ],
+      enBlocks: [
+        { k: "it", t: "It", r: "add", n: "补齐主语，指代刚才发生的那一幕。" },
+        { k: "sc", t: "scared me so much", r: "main", n: "核心谓语 + 程度。" },
+        { k: "da", t: "I didn't dare take another shot.", r: "part", n: "引发的结果分句。" }
+      ]
+    },
+    {
+      id: "S18",
+      source: "微信原话 · 比较补语与补宾语",
+      cn: "你记得比我都清楚。",
+      en: "You remember it even better than I do.",
+      spine: "补上漏掉的宾语 it；“记得更清楚”不必硬翻 clearly，直接用 better than I do。",
+      trap: "You remember more clear than me.",
+      why: {
+        cn: "省掉宾语“这件事”，用“得……清楚”表程度比较。",
+        en: "remember 后补 it；英文里理解更深、记得更牢直接配副词比较级 better。",
+        key: "记得更清楚 / 懂的更多：remember / know it better than I do。"
+      },
+      more: [
+        { cn: "比我刚染的时候好看多了。", en: "It looks way better than right after I dyed it." },
+        { cn: "感觉一直躺床上不如坐椅子舒服。", en: "Lying in bed all day doesn't feel as comfortable as sitting in a chair." }
+      ],
+      rules: ["P20", "P08"],
+      cnBlocks: [
+        { k: "rem", t: "你记得", r: "main", n: "补上宾语 it：You remember it。" },
+        { k: "cmp", t: "比我都清楚", r: "part", n: "even better than I do（“都”对应递进词 even）。" }
+      ],
+      enBlocks: [
+        { k: "rem", t: "You remember", r: "main", n: "主谓。" },
+        { k: "it", t: "it", r: "add", n: "补全中文省略的宾语。" },
+        { k: "cmp", t: "even better than I do.", r: "part", n: "副词比较级 + 助动词 do 对齐。" }
+      ]
+    },
+    {
+      id: "S19",
+      source: "微信原话 · “让”字委托结构",
+      cn: "让gpt帮我弄了个合并版的课表。",
+      en: "I had ChatGPT put together a merged schedule for me.",
+      spine: "请 AI 或别人办事绝不用 let，用 have sb. do；万能词“弄”还原成组装 put together。",
+      trap: "Let GPT help me make a merged schedule.",
+      why: {
+        cn: "无主语起手，“让……帮我弄”连用三个高频口语词。",
+        en: "let 只表“允许放行”；委托安排干活用 have it do 或 get it to do，省掉多余的 help。",
+        key: "让 AI / 别人干活：I had … do … / I got … to do …。"
+      },
+      more: [
+        { cn: "刚才让gpt给我又改了一下报告。", en: "I just got ChatGPT to revise my report again." },
+        { cn: "我现在都用codex帮我做软件了。", en: "I use Codex to build software for me now." }
+      ],
+      rules: ["P21", "P09", "P04"],
+      cnBlocks: [
+        { k: "let", t: "让gpt帮我", r: "main", n: "补主语 I，用委托使役动词 had ChatGPT …（不用 let）。" },
+        { k: "do", t: "弄了个合并版的课表", r: "part", n: "“弄/拼合”还原为具体动作 put together a merged schedule。" }
+      ],
+      enBlocks: [
+        { k: "s", t: "I", r: "add", n: "补全主语。" },
+        { k: "let", t: "had ChatGPT", r: "main", n: "have + 对象 + 动词原形，表安排执行。" },
+        { k: "do", t: "put together a merged schedule for me.", r: "part", n: "put together 替代万能词“弄”。" }
+      ]
+    },
+    {
+      id: "S20",
+      source: "微信原话 · “把”加“让”组合",
+      cn: "只要你把要求给到位让它去做就行。",
+      en: "All you need to do is spell out your requirements clearly and have it run with them.",
+      spine: "“只要……就行”用 All you need to do is…；“给到位”是讲清楚，“让它做”用 have it run with them。",
+      trap: "As long as you give requirements in place let it go do is ok.",
+      why: {
+        cn: "“把要求给到位”“让它去做”“就行”全是纯正中文口语套话。",
+        en: "还原真实动作：把要求逐条讲明（spell out clearly），再安排它执行（have it run with them）。",
+        key: "“只要做 X 就行”：All you need to do is X。"
+      },
+      more: [
+        { cn: "我直接全权让codex帮我处理了。", en: "I just handed the whole thing over to Codex." },
+        { cn: "那你记得把安装的文件夹自己命名好。", en: "Just remember to name the install folder properly yourself." }
+      ],
+      rules: ["P21", "P19", "P09"],
+      cnBlocks: [
+        { k: "frame", t: "只要你…就行", r: "main", n: "地道壳结构：All you need to do is …" },
+        { k: "req", t: "把要求给到位", r: "part", n: "还原实际动作：把需求讲透 spell out your requirements clearly。" },
+        { k: "run", t: "让它去做", r: "part", n: "委托执行：have it run with them（补齐复数指代 them）。" }
+      ],
+      enBlocks: [
+        { k: "frame", t: "All you need to do is", r: "main", n: "“你只需要……”立住主干。" },
+        { k: "req", t: "spell out your requirements clearly", r: "part", n: "spell out 精准表达“讲清楚、给到位”。" },
+        { k: "and", t: "and", r: "add", n: "连接第二步动作。" },
+        { k: "run", t: "have it run with them.", r: "part", n: "have it do 表交办，run with them 表顺着往下推进。" }
+      ]
+    },
+    {
+      id: "S21",
+      source: "微信原话 · 口语推测刻度",
+      cn: "看来不是网的问题，说不定是地区的问题。",
+      en: "Looks like it's not a network issue — it might be a region lock.",
+      spine: "“看来”用 Looks like 起手，“说不定”用 might be 表突发想到的另一种可能。",
+      trap: "See not net problem, maybe is area problem.",
+      why: {
+        cn: "两半句都省略了主语“这件事”，靠“看来”和“说不定”区分语气。",
+        en: "口语用 Looks like 直接领起判断，后半句补齐主语 it + might be。",
+        key: "凭迹象判断说 Looks like…；突发奇想说 it might be…。"
+      },
+      more: [
+        { cn: "剩下的几个估计都有事。", en: "The rest of them are probably busy." },
+        { cn: "那个游戏打折明天好像就结束了。", en: "I think the sale on that game ends tomorrow." }
+      ],
+      rules: ["P22", "P01"],
+      cnBlocks: [
+        { k: "lk", t: "看来", r: "part", n: "口语高频起手：(It) looks like…" },
+        { k: "n1", t: "不是网的问题", r: "main", n: "补齐主语 it：it's not a network issue。" },
+        { k: "n2", t: "说不定是地区的问题", r: "main", n: "用 might be 表达“说不定是”：it might be a region lock。" }
+      ],
+      enBlocks: [
+        { k: "lk", t: "Looks like", r: "part", n: "口语常省掉句首 It，直接说 Looks like。" },
+        { k: "n1", t: "it's not a network issue —", r: "main", n: "前半判断。" },
+        { k: "n2", t: "it might be a region lock.", r: "main", n: "后半推测，补齐主语 it。" }
+      ]
+    },
+    {
+      id: "S22",
+      source: "微信原话 · “应该差不多”",
+      cn: "半小时应该差不多。",
+      en: "Half an hour should be about right.",
+      spine: "中文万能评价“应该差不多”，英文用 should be about right 或 should do it。",
+      trap: "Half hour should almost same.",
+      why: {
+        cn: "“差不多”既能指长得像，也能指时间、数量够用恰当。",
+        en: "表示时间或分量“够用、合适”，用 about right 或 should do it 最地道。",
+        key: "时间/数量差不多够了：should be about right / should do it。"
+      },
+      more: [
+        { cn: "不过也差不多，就隔了两公里。", en: "It's pretty close though — only two kilometers apart." },
+        { cn: "这次玩得差不多了，咱们撤吧。", en: "We've pretty much had our fill — let's head back." }
+      ],
+      rules: ["P22"],
+      cnBlocks: [
+        { k: "t", t: "半小时", r: "main", n: "主语：Half an hour。" },
+        { k: "sh", t: "应该", r: "main", n: "合理推测：should be。" },
+        { k: "ok", t: "差不多", r: "main", n: "不是 almost same，而是“大致合适”：about right。" }
+      ],
+      enBlocks: [
+        { k: "t", t: "Half an hour", r: "main", n: "时间名词作主语。" },
+        { k: "sh", t: "should be", r: "main", n: "温和推断。" },
+        { k: "ok", t: "about right.", r: "main", n: "地道表达“差不多正好”。" }
+      ]
+    },
+    {
+      id: "S23",
+      source: "微信原话 · “大不了”兜底语气",
+      cn: "就算我没带，大不了也就是在超市再买一把伞。",
+      en: "Even if I forget to bring it, worst case I'll just grab another umbrella at the store.",
+      spine: "“就算”用 Even if；口语高频词“大不了”对应固定短语 worst case。",
+      trap: "Even if I didn't bring, big deal buy another umbrella in supermarket.",
+      why: {
+        cn: "前半句省掉“带它”，后半句用“大不了也就是……”给最坏情况兜底。",
+        en: "补上宾语 it，用 worst case + I'll just … 轻松表达“最坏也不过如此”。",
+        key: "“大不了……”张嘴就说：Worst case, I'll just …。"
+      },
+      more: [
+        { cn: "大不了明天早起半小时把它弄完。", en: "Worst case, I'll just get up half an hour early tomorrow to finish it." },
+        { cn: "根本没耽误多少时间。", en: "It barely took any extra time at all." }
+      ],
+      rules: ["P23", "P08", "P16"],
+      cnBlocks: [
+        { k: "ei", t: "就算我没带", r: "part", n: "Even if I forget to bring it（补上宾语 it，真实条件用现在时）。" },
+        { k: "wc", t: "大不了也就是", r: "add", n: "地道口语兜底词：worst case (+ just)。" },
+        { k: "buy", t: "在超市再买一把伞", r: "main", n: "主干动作先买伞，地点 at the store 放最后。" }
+      ],
+      enBlocks: [
+        { k: "ei", t: "Even if I forget to bring it,", r: "part", n: "让步条件从句，补齐 it。" },
+        { k: "wc", t: "worst case", r: "add", n: "对应“大不了”。" },
+        { k: "buy", t: "I'll just grab another umbrella at the store.", r: "main", n: "grab 比 buy 更有随手买一把的口语感，地点挂尾。" }
+      ]
+    },
+    {
+      id: "S24",
+      source: "微信原话 · “……算了”妥协提议",
+      cn: "不然你重新注册一个账号算了。",
+      en: "Otherwise, you might as well just sign up for a new account.",
+      spine: "中文句末的“……算了”表图省事的妥协建议，英文固定用 might as well just …。",
+      trap: "Otherwise you re-register an account forget it.",
+      why: {
+        cn: "“算了”放在句尾不是放弃（forget it），而是“索性就这么办吧”。",
+        en: "might as well 专门表达“既然别的方法麻烦，倒不如干脆做某事”。",
+        key: "“干脆……算了” = might as well just …。"
+      },
+      more: [
+        { cn: "算了，看网上视频感觉不太感兴趣。", en: "Never mind — judging from the videos online, I'm not really into it." },
+        { cn: "反正都到这儿了，进去看看算了。", en: "Since we're already here, we might as well go in and take a look." }
+      ],
+      rules: ["P23", "P18"],
+      cnBlocks: [
+        { k: "ow", t: "不然", r: "part", n: "Otherwise, …" },
+        { k: "you", t: "你重新注册一个账号", r: "main", n: "sign up for a new account。" },
+        { k: "sl", t: "算了", r: "add", n: "移到动词前面变成情态短语 might as well just。" }
+      ],
+      enBlocks: [
+        { k: "ow", t: "Otherwise,", r: "part", n: "承接上文。" },
+        { k: "sl", t: "you might as well just", r: "add", n: "精准传达“干脆……算了”的语气。" },
+        { k: "you", t: "sign up for a new account.", r: "main", n: "核心动作。" }
+      ]
+    },
+    {
+      id: "S25",
+      source: "微信原话 · “本来……”原计划反差",
+      cn: "本来不想起来，但是想上个厕所。",
+      en: "I wasn't going to get up, but I had to use the bathroom.",
+      spine: "中文的“本来（打算/不想）”，英文不用找副词，直接用 was / were going to 自带反差。",
+      trap: "Originally don't want get up, but want go toilet.",
+      why: {
+        cn: "省掉主语“我”，靠“本来”标明原定想法被打断。",
+        en: "过去将来时 I wasn't going to do 天生自带“原本不打算（结果还是起来了）”的含义。",
+        key: "“我本来想……” = I was going to … / I meant to …。"
+      },
+      more: [
+        { cn: "本来定的那个十点的。", en: "I originally booked the 10 o'clock one." },
+        { cn: "本来还在生气，看到照片就严肃不起来了。", en: "I was still mad at first, but seeing that photo cracked me up." }
+      ],
+      rules: ["P23", "P04"],
+      cnBlocks: [
+        { k: "og", t: "本来不想起来", r: "main", n: "补齐主语 I，用 I wasn't going to get up 一步到位表达“本来不打算起来”。" },
+        { k: "bt", t: "但是想上个厕所", r: "main", n: "生理需要用 had to use the bathroom 比 want 更地道。" }
+      ],
+      enBlocks: [
+        { k: "og", t: "I wasn't going to get up,", r: "main", n: "wasn't going to 自带“本来不想”的含义。" },
+        { k: "bt", t: "but I had to use the bathroom.", r: "main", n: "转折说明实际原因。" }
+      ]
+    },
+    {
+      id: "S26",
+      source: "微信原话 · “要不是……”事后庆幸",
+      cn: "要不是我订了一点的闹钟，课都赶不上。",
+      en: "If I hadn't set an alarm for 1 p.m., I would've missed class.",
+      spine: "事情已经过去且庆幸没迟到，用过去完成时虚拟（hadn't set … would've missed）。",
+      trap: "If not I set 1 o'clock alarm, class can't catch.",
+      why: {
+        cn: "中文靠“要不是……都……”表达后怕与庆幸，动词无变形。",
+        en: "对已发生事实做反向假设，必须退两格：If + had done, would have done。",
+        key: "庆幸过去某事：“要不是……” = If I hadn't … / If it weren't for …。"
+      },
+      more: [
+        { cn: "要是没有标点符号影响，打字速度绝对上100了。", en: "Without punctuation slowing me down, my typing speed would easily top 100 WPM." },
+        { cn: "要是我自己吃的话，大概率点烤盘饭。", en: "If I were eating alone, I'd probably just get a sizzling rice plate." }
+      ],
+      rules: ["P14", "P23"],
+      cnBlocks: [
+        { k: "if", t: "要不是我订了一点的闹钟", r: "part", n: "过去反事实条件：If I hadn't set an alarm for 1 p.m.。" },
+        { k: "ms", t: "课都赶不上", r: "main", n: "补齐主语 I，结果用 would've missed class。" }
+      ],
+      enBlocks: [
+        { k: "if", t: "If I hadn't set an alarm for 1 p.m.,", r: "part", n: "hadn't set 标明“实际上订了”。" },
+        { k: "ms", t: "I would've missed class.", r: "main", n: "would've missed 标明“差点就迟到了”。" }
+      ]
+    },
+    {
+      id: "S27",
+      source: "微信原话 · 日常连动去买东西",
+      cn: "我的手柄电池没电了，现在去超市买个电池。",
+      en: "My controller battery is dead, so I'm heading to the store to grab a new one.",
+      spine: "两个分句中间补齐连词 so；后半句“去超市”是主干，“买电池”用 to grab 降级表目的。",
+      trap: "My controller battery no power, now go supermarket buy a battery.",
+      why: {
+        cn: "“没电”中文像动词，英文是形容词状态 dead；后半句省主语且连排“去、买”双动词。",
+        en: "补齐系动词 is dead、连词 so 和主语 I'm；第二个动词变不定式 to grab a new one（用 one 避免重复 battery）。",
+        key: "电子设备没电了 = is dead / died；正在去某地 = I'm heading to …。"
+      },
+      more: [
+        { cn: "用的久的话，我先吃个饭再过去。", en: "If it takes a while, I'll grab a bite first before heading over." },
+        { cn: "明天咱俩去附近看看。", en: "Let's go check out the area nearby tomorrow." }
+      ],
+      rules: ["P05", "P10", "P04"],
+      cnBlocks: [
+        { k: "dd", t: "我的手柄电池没电了", r: "main", n: "英文用形容词状态：My controller battery is dead。" },
+        { k: "go", t: "现在去超市", r: "main", n: "补齐连词 so 与主语：so I'm heading to the store。" },
+        { k: "by", t: "买个电池", r: "part", n: "目的降级为 to grab a new one（用 one 代指前面的 battery）。" }
+      ],
+      enBlocks: [
+        { k: "dd", t: "My controller battery is dead,", r: "main", n: "前半状态主干。" },
+        { k: "so", t: "so", r: "add", n: "连接因果分句不可少。" },
+        { k: "go", t: "I'm heading to the store", r: "main", n: "后半唯一谓语（正在动身去）。" },
+        { k: "by", t: "to grab a new one.", r: "part", n: "不定式表目的，one 避免重复名词。" }
+      ]
+    },
+    {
+      id: "S28",
+      source: "微信原话 · 双话题句与补宾语",
+      cn: "我这座位我找了半天没看到。",
+      en: "I looked all over for my seat and still couldn't spot it.",
+      spine: "剥掉中文双主语话题“我这座位我……”，恢复动宾顺序，句尾补上指代座位的 it。",
+      trap: "My this seat I looked half day didn't see.",
+      why: {
+        cn: "先把话题“我这座位”拎到最前头，后面“没看到”又省掉了宾语“它”；“半天”是夸张虚指，不是 12 小时。",
+        en: "主语只留 I；“找了半天”意译为 looked all over / for ages；spot 后必带宾语 it。",
+        key: "中文的“半天”不是 half a day，是 for ages / all over。"
+      },
+      more: [
+        { cn: "刚才那个邮件还没发过来吗？", en: "Hasn't that email come through yet?" },
+        { cn: "我一旦离开家就忘记家里还有只猫了。", en: "The second I leave home, I completely forget we even have a cat." }
+      ],
+      rules: ["P03", "P08", "P10"],
+      cnBlocks: [
+        { k: "st", t: "我这座位", r: "part", n: "受事话题挪回 look for 后面：my seat。" },
+        { k: "lk", t: "我找了半天", r: "main", n: "“半天”是到处找了很久：I looked all over for…" },
+        { k: "no", t: "没看到", r: "main", n: "用 spot（在一堆座位里认出）并补齐宾语 it：couldn't spot it。" }
+      ],
+      enBlocks: [
+        { k: "lk", t: "I looked all over", r: "main", n: "主干动作 1，all over 传神译出“找半天”。" },
+        { k: "st", t: "for my seat", r: "part", n: "look 不及物，加 for 引出目标。" },
+        { k: "no", t: "and still couldn't spot", r: "main", n: "并列动作 2。" },
+        { k: "it", t: "it.", r: "add", n: "强制补全及物宾语。" }
+      ]
+    },
+    {
+      id: "S29",
+      source: "微信原话 · 委婉反问句",
+      cn: "临时过来是不是太赶了？",
+      en: "Wouldn't coming over on such short notice be a bit too rushed?",
+      spine: "动名词“临时过来”直接当主语；用过去情态否定问句 Wouldn't … 温和征询对方感受。",
+      trap: "Temporary come over is or not too hurry?",
+      why: {
+        cn: "无主语，用“是不是……”提问，“临时”不是 temporary（短期临时工），而是通知太仓促。",
+        en: "“临时通知/决定”地道短语是 on short notice；Wouldn't … be … 完美还原“是不是有点太……了”。",
+        key: "“临时（决定/通知）” = last-minute / on short notice。"
+      },
+      more: [
+        { cn: "但是你时间太赶了，吃完饭还要着急忙慌赶回去。", en: "You're way too tight on time though — you'd have to rush right back after eating." },
+        { cn: "搭不搭无所谓吧，穿着舒服就行。", en: "Who cares if it matches, as long as it's comfy." }
+      ],
+      rules: ["P02", "P15", "P10"],
+      cnBlocks: [
+        { k: "cm", t: "临时过来", r: "main", n: "动名词短语直接做主语：coming over on such short notice。" },
+        { k: "ask", t: "是不是", r: "add", n: "英文不用 is or not，用委婉反问 Wouldn't … be …?" },
+        { k: "rs", t: "太赶了", r: "main", n: "形容词表语：a bit too rushed。" }
+      ],
+      enBlocks: [
+        { k: "ask", t: "Wouldn't", r: "add", n: "句首温和反问，体贴不生硬。" },
+        { k: "cm", t: "coming over on such short notice", r: "main", n: "动作短语作主语，on short notice 对应“临时”。" },
+        { k: "rs", t: "be a bit too rushed?", r: "main", n: "系表核心。" }
+      ]
+    },
+    {
+      id: "S30",
+      source: "微信原话 · 深度观点表达",
+      cn: "代价就是它会偷走你的很多精力，投入和回报根本不成正比。",
+      en: "The catch is that it drains your energy — the payoff just isn't worth the effort.",
+      spine: "“代价/隐患是”用 The catch is that…；“投入和回报不成正比”去外壳还原为“回报配不上精力”。",
+      trap: "The price is it steals your many energy, input and output totally not proportional.",
+      why: {
+        cn: "后半句“投入和回报不成正比”是典型的中文成语式评价，字面直译 proportional 像数学题。",
+        en: "the catch 专指“暗藏的代价/坑”；日常英语用 the payoff isn't worth the effort 说人话。",
+        key: "遇到中文四字套话（不成正比），拆回最朴素的得失对比。"
+      },
+      more: [
+        { cn: "只要能连上外网，就有用不完的资源和方法。", en: "Once you have open internet access, the resources and solutions are endless." },
+        { cn: "不把知识理清楚我就浑身不得劲。", en: "It bugs me to no end if I don't sort the concepts out clearly." }
+      ],
+      rules: ["P11", "P17", "P12"],
+      cnBlocks: [
+        { k: "ct", t: "代价就是", r: "main", n: "口语说隐藏的代价/坏处，用 The catch is that… 最地道。" },
+        { k: "dr", t: "它会偷走你的很多精力", r: "main", n: "energy 不可数不加 many，用 drains your energy。" },
+        { k: "pr", t: "投入和回报根本不成正比", r: "part", n: "破除数学字面，直接说回报不值当：the payoff just isn't worth the effort。" }
+      ],
+      enBlocks: [
+        { k: "ct", t: "The catch is that", r: "main", n: "表语从句框。" },
+        { k: "dr", t: "it drains your energy —", r: "main", n: "精练地道。" },
+        { k: "pr", t: "the payoff just isn't worth the effort.", r: "part", n: "脱掉成语外壳，母语者一听就懂。" }
+      ]
     }
   ],
 
@@ -515,6 +1013,74 @@ window.CONTENT = {
       ],
       tip: "句首 Far from doing 表示“非但没有……（反而完全相反）”；主语是动名词短语 relying solely on context。",
       misread: "漏看 Far from 的强否定含义，以为是在夸“靠语境能简化沟通”。"
+    },
+    {
+      id: "R9",
+      tokens: [
+        { t: "It was not until", lv: 2, r: "add" },
+        { t: "he tried to express his own raw thoughts in English", lv: 2 },
+        { t: "that", lv: 1, r: "add" },
+        { t: "he realized", lv: 1, r: "main" },
+        { t: "how little isolated word lists actually helped.", lv: 1, r: "main" }
+      ],
+      levels: [
+        { label: "主干", cn: "他这才意识到，孤立的单词表其实帮不上什么忙。" },
+        { label: "完整（强调时间点）", cn: "直到他试着用英文表达自己的原生态想法时，他才意识到孤立的单词表其实帮不上什么忙。" }
+      ],
+      tip: "It was not until A that B 是固定强调骨架，真正的主句核心在 that 后面的 B（直到 A 发生，才有了 B）。",
+      misread: "被开头的 not 误导，以为整句话在说“他没有意识到”。"
+    },
+    {
+      id: "R10",
+      tokens: [
+        { t: "The widespread assumption", lv: 1, r: "main" },
+        { t: "that reading comprehension automatically translates into speaking ability", lv: 2 },
+        { t: "ignores", lv: 1, r: "main" },
+        { t: "the gap", lv: 1, r: "main" },
+        { t: "between passive recognition and active sentence building.", lv: 3 }
+      ],
+      levels: [
+        { label: "主干", cn: "这种普遍假设忽视了差距。" },
+        { label: "+ 假设内容", cn: "“阅读能看懂就自然能开口说”这一普遍假设，忽视了差距。" },
+        { label: "完整", cn: "“阅读能看懂就自然能转化成口语能力”这一普遍假设，忽视了被动认词与主动造句之间的鸿沟。" }
+      ],
+      tip: "that … 紧跟在抽象名词 assumption 后解释其具体内容（同位语从句），先跳过它让 assumption 直接连上唯一谓语 ignores。",
+      misread: "把从句里的 translates 当成全句谓语，读到后面的 ignores 时卡住。"
+    },
+    {
+      id: "R11",
+      tokens: [
+        { t: "Much as", lv: 3, r: "add" },
+        { t: "modern translation tools can handle routine messages,", lv: 3 },
+        { t: "internalizing core structural patterns", lv: 1, r: "main" },
+        { t: "remains", lv: 1, r: "main" },
+        { t: "essential", lv: 1, r: "main" },
+        { t: "for anyone hoping to think directly in another language.", lv: 2 }
+      ],
+      levels: [
+        { label: "主干", cn: "内化核心结构规律依然至关重要。" },
+        { label: "+ 适用对象", cn: "对于任何希望用另一门语言直接思考的人来说，内化核心结构规律依然至关重要。" },
+        { label: "完整", cn: "尽管现代翻译工具已经能应付日常消息，但对于希望用外语直接思考的人来说，内化核心结构规律依然至关重要。" }
+      ],
+      tip: "句首 Much as … 等于 Although …（表让步“尽管非常……”），主句主语是动名词短语 internalizing …。",
+      misread: "把句首 Much as 读成“像……一样多”，完全抓反前半句的退让语气。"
+    },
+    {
+      id: "R12",
+      tokens: [
+        { t: "How effortlessly a reader follows a long article", lv: 1, r: "main" },
+        { t: "depends", lv: 1, r: "main" },
+        { t: "less on", lv: 2, r: "add" },
+        { t: "bolded keywords scattered across the page", lv: 2 },
+        { t: "than on", lv: 1, r: "add" },
+        { t: "a single clear thread verified from start to finish.", lv: 1, r: "main" }
+      ],
+      levels: [
+        { label: "主干", cn: "读者读长文有多轻松，主要取决于一条从头印证到底的清晰主线。" },
+        { label: "完整（取舍对比）", cn: "读者跟读一篇长文有多轻松，与其说取决于满页零散加粗的关键词，不如说取决于一条从头印证到底的清晰主线。" }
+      ],
+      tip: "句首 How … 整句打包作单数主语（配 depends）；less on A than on B 表示“不那么取决于 A，而更取决于 B”。",
+      misread: "看到 How 以为是问句，看到 less … than 以为后面的主线更不重要（其实肯定的是后面！）。"
     }
   ],
 
@@ -737,6 +1303,66 @@ window.CONTENT = {
         { cn: "发出去之前你最好再检查一遍附件。", en: "You might want to double-check the attachment before hitting send." },
         { cn: "抱歉今天实在排不开，改明天行吗？", en: "I'm afraid today is completely booked — would tomorrow work instead?" },
         { cn: "我懂你的意思，不过放这儿可能不太合适。", en: "I see where you're coming from, though I'm not sure it fits right here." }
+      ]
+    },
+    {
+      id: "P19", num: "19", stage: "G2", short: "“把”字句翻转", note: "把字句翻转",
+      spine: "扔掉“把”字，恢复“动词 + 宾语 + 结果小词或过去分词”。",
+      why: "中文靠“把”把宾语提前，句尾加好、完、上、掉；英文没有“把”字，必须先说动词再接宾语。",
+      how: "遇到“把 X 穿上/关掉”用 put/turn X on/off；遇到“把 X 改好/弄完”直接套 get X fixed/done。",
+      examples: [
+        { cn: "我先把这个改好。（微信原话）", en: "Let me get this fixed first." },
+        { cn: "把秋裤穿上了，真暖和。（微信原话）", en: "I put my thermal pants on — so warm." },
+        { cn: "你先进去把语言改了。（微信原话）", en: "Go inside first and switch the language." },
+        { cn: "出门前记得把空调关掉。", en: "Remember to turn the AC off before leaving." }
+      ]
+    },
+    {
+      id: "P20", num: "20", stage: "G2", short: "程度与结果补语", note: "程度与结果补语",
+      spine: "动词后不直接挂“得……”，表程度变副词，表结果用 so … that …。",
+      why: "中文一个“得”既能接快慢好坏，也能接整句后果；英文动词后不能直接粘结果句。",
+      how: "动作快慢直接在后面放 fast / well / better；引发结果用 so … (that) … 或 too … to …。",
+      examples: [
+        { cn: "因为我在改代码，所以额度耗得快。（微信原话）", en: "My quota drains fast because I'm editing code." },
+        { cn: "吓得我不敢拍了。（微信原话）", en: "It scared me so much I didn't dare take another shot." },
+        { cn: "你记得比我都清楚。（微信原话）", en: "You remember it even better than I do." },
+        { cn: "昨晚困得我睁不开眼。", en: "I was so sleepy last night I could barely keep my eyes open." }
+      ]
+    },
+    {
+      id: "P21", num: "21", stage: "G3", short: "“让”字怎么分", note: "使役与让字结构",
+      spine: "安排帮忙用 have / get，允许放行才用 let，引发情绪用 make。",
+      why: "中文一个“让”包揽委托、允许和迫使；英文里 let 只有“恩准允许”的意思，乱用会显得奇怪。",
+      how: "让 AI、店员或同事处理某事，说 have it do … 或 get sb. to do …，不用 let。",
+      examples: [
+        { cn: "让gpt帮我弄了个合并版的课表。（微信原话）", en: "I had ChatGPT put together a merged schedule for me." },
+        { cn: "刚才让gpt给我又改了一下报告。（微信原话）", en: "I just got ChatGPT to revise my report again." },
+        { cn: "我昨天去把头发剪了。", en: "I got my hair cut yesterday." },
+        { cn: "这首歌每次听都让我想起大学。", en: "This song always makes me think of college." }
+      ]
+    },
+    {
+      id: "P22", num: "22", stage: "G4", short: "口语推测刻度", note: "口语推测刻度",
+      spine: "告别只会说 maybe：按把握度区分 probably、I think、looks like 和 should。",
+      why: "日常聊天满嘴都是“估计、好像、看来、应该差不多”，只用一个 maybe 表达不出细腻度。",
+      how: "估计用 probably；凭印象“好像”在句首轻说 I think；看迹象说 Looks like；差不多够用说 should be about right。",
+      examples: [
+        { cn: "看来不是网的问题，说不定是地区问题。（微信原话）", en: "Looks like it's not a network issue — it might be a region lock." },
+        { cn: "半小时应该差不多。（微信原话）", en: "Half an hour should be about right." },
+        { cn: "剩下的几个估计都有事。（微信原话）", en: "The rest of them are probably busy." },
+        { cn: "那个打折活动明天好像就结束了。（微信原话）", en: "I think that sale ends tomorrow." }
+      ]
+    },
+    {
+      id: "P23", num: "23", stage: "G5", short: "口语退路与转折词", note: "口语退路与转折词",
+      spine: "掌握大不了（worst case）、算了（might as well）、本来（was going to）。",
+      why: "教科书只教书面连词，不教中文口语里最高频的兜底、妥协与原计划反差词。",
+      how: "大不了说 Worst case；干脆…算了说 might as well just；本来想做却没做成直接用 was going to。",
+      examples: [
+        { cn: "就算没带，大不了在超市再买一把伞。（微信原话）", en: "Even if I forget it, worst case I'll just grab another umbrella at the store." },
+        { cn: "不然你重新注册一个账号算了。（微信原话）", en: "Otherwise, you might as well just sign up for a new account." },
+        { cn: "本来不想起来，但是想上个厕所。（微信原话）", en: "I wasn't going to get up, but I had to use the bathroom." },
+        { cn: "要不是我订了一点的闹钟，课都赶不上。（微信原话）", en: "If I hadn't set an alarm for 1 p.m., I would've missed class." }
       ]
     }
   ]
