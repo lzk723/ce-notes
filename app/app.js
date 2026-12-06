@@ -27,13 +27,24 @@
     lang: "cn",
     rd: 0,
     lv: 1,
-    rule: C.rules[0].id
+    rule: C.rules[0].id,
+    lkText: "",
+    lkActiveRule: null,
+    lkActiveHl: 0
   };
+
+  const LK_SAMPLES = [
+    "虽然外面下雨了，但我还是让同学帮我把书拿过来一下，不然明天估计用不了。",
+    "能不能帮我把这个软件弄好，昨天下载的一直打不开。",
+    "要是早点知道这个规律，我本来就不会在这件事上浪费这么多时间了。",
+    "因为今天太累了，所以晚饭干脆点个外卖算了，大不了明天自己做。"
+  ];
 
   const KEYS = {
     express: "← → 切换例句　·　空格 显示英文　·　R 随机",
     read: "← → 切换句子　·　↑ ↓ 展开层级　·　R 随机",
-    rules: "↑ ↓ 切换规律"
+    rules: "↑ ↓ 切换规律",
+    lookup: "输入想说的中文按回车　·　点击高亮词或规律卡片可联动查看"
   };
 
   function getFilteredExpressIndices() {
@@ -74,6 +85,7 @@
     if (S.view === "express") renderExpress();
     if (S.view === "read") renderRead();
     if (S.view === "rules") renderRules();
+    if (S.view === "lookup") renderLookup();
     saveHash();
   }
 
@@ -318,19 +330,188 @@
     window.scrollTo(0, 0);
   }
 
+  // ---------- 查句：实时检索规律库与个人例句库 ----------
+  function autoResizeLookup() {
+    const ta = $("#lk-input");
+    if (!ta) return;
+    ta.style.height = "auto";
+    ta.style.height = Math.max(56, Math.min(ta.scrollHeight, 220)) + "px";
+  }
+
+  function highlightSharedTerms(cn, terms) {
+    let html = esc(cn);
+    if (!terms || !terms.length) return html;
+    const uniq = Array.from(new Set(terms.filter((t) => t && t.length >= 2))).sort((a, b) => b.length - a.length);
+    for (const t of uniq.slice(0, 4)) {
+      const safeT = esc(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      html = html.replace(new RegExp(safeT, "g"), `<span class="lk-kw">$&</span>`);
+    }
+    return html;
+  }
+
+  function renderAnnotatedSentence(text, highlights, activeRuleId, activeHlIdx) {
+    if (!highlights.length) return esc(text);
+    let out = "";
+    let cursor = 0;
+    highlights.forEach((h, idx) => {
+      if (h.start > cursor) out += esc(text.slice(cursor, h.start));
+      const isActive = activeRuleId ? h.ruleId === activeRuleId : idx === activeHlIdx;
+      out += `<button type="button" class="hl${isActive ? " active" : ""}" data-hl-idx="${idx}" data-hl-rule="${h.ruleId}">${esc(
+        text.slice(h.start, h.end)
+      )}</button>`;
+      cursor = h.end;
+    });
+    if (cursor < text.length) out += esc(text.slice(cursor));
+    return out;
+  }
+
+  function runLookup(text) {
+    S.lkText = String(text || "").trim();
+    S.lkActiveRule = null;
+    S.lkActiveHl = 0;
+    renderLookup();
+    saveHash();
+  }
+
+  function renderLookup() {
+    const ta = $("#lk-input");
+    if (ta && ta.value !== S.lkText) ta.value = S.lkText;
+    autoResizeLookup();
+    $("#lk-clear").hidden = !S.lkText;
+
+    $("#lk-samples").innerHTML =
+      `<span class="lk-samples-label">试一句：</span>` +
+      LK_SAMPLES.map((s, i) => `<button type="button" class="lk-sample-btn" data-lk-sample="${i}">${esc(s.slice(0, 14))}…</button>`).join("");
+
+    const resBox = $("#lk-result");
+    if (!S.lkText) {
+      resBox.hidden = true;
+      resBox.innerHTML = "";
+      return;
+    }
+
+    const res = window.SentenceMatcher.analyze(S.lkText);
+    resBox.hidden = false;
+
+    const activeHl = res.highlights[S.lkActiveHl] || res.highlights.find((h) => h.ruleId === S.lkActiveRule) || res.highlights[0] || null;
+    const focusRuleId = S.lkActiveRule || (activeHl ? activeHl.ruleId : null);
+    const activeRuleObj = activeHl ? rule(activeHl.ruleId) : null;
+
+    // 1. 标注后的原句 + 当前选中高亮词提示
+    const annotatedHtml = `
+      <section class="block">
+        <h3>句中值得注意的词${res.highlights.length ? `（点词看提醒）` : ""}</h3>
+        <div class="lk-annotated">${renderAnnotatedSentence(res.text, res.highlights, S.lkActiveRule, S.lkActiveHl)}</div>
+        ${
+          activeHl && activeRuleObj
+            ? `<div class="lk-hl-tip">
+                <div class="lk-hl-tip-head">
+                  <span class="lk-hl-badge">${activeRuleObj.num} ${esc(activeRuleObj.short)}</span>
+                  <button type="button" class="link" data-rule="${activeRuleObj.id}">看完整规律 →</button>
+                </div>
+                <p><span class="lk-hl-phrase">「${esc(activeHl.displayPhrase || activeHl.phrase)}」</span>${esc(activeHl.tip)}</p>
+              </div>`
+            : `<p class="hint">这句话没有踩中明显的中文特殊句式陷阱，可按「主谓宾 + 时态 + 冠词」直接组织英文。</p>`
+        }
+      </section>`;
+
+    // 2. 命中的核心规律列表（前 4 条直接展开，其余收纳在可一键展开的折叠区，让相似原话立刻进入视野）
+    const renderRuleCard = (mr) => {
+      const r = mr.rule;
+      const isAct = focusRuleId === r.id;
+      return `
+        <div class="lk-rule-card${isAct ? " active" : ""}" data-lk-focus-rule="${r.id}">
+          <div class="lk-rule-head">
+            <span class="lk-rule-name"><span class="lk-rule-num">${r.num}</span>${esc(r.short)}</span>
+            <button type="button" class="link" data-rule="${r.id}">完整规律 →</button>
+          </div>
+          <div class="lk-triggers">${mr.triggers.map((t) => `<span class="lk-trig">${esc(t)}</span>`).join("")}</div>
+          <p class="lk-rule-tip">${esc(mr.tips[0])}</p>
+          <p class="lk-rule-spine">主线：${esc(r.spine)}</p>
+        </div>`;
+    };
+    const primaryRules = res.matchedRules.slice(0, 4);
+    const extraRules = res.matchedRules.slice(4);
+    const extraOpen = extraRules.some((mr) => mr.rule.id === focusRuleId);
+
+    const rulesHtml = res.matchedRules.length
+      ? `<section class="block">
+          <h3>对应的核心规律（${res.matchedRules.length} 条）</h3>
+          <div class="lk-rule-list">${primaryRules.map(renderRuleCard).join("")}</div>
+          ${
+            extraRules.length
+              ? `<details class="fold lk-more-rules"${extraOpen ? " open" : ""}>
+                  <summary>展开其余 ${extraRules.length} 条相关规律</summary>
+                  <div class="lk-rule-list">${extraRules.map(renderRuleCard).join("")}</div>
+                </details>`
+              : ""
+          }
+        </section>`
+      : `<section class="block">
+          <h3>对应的核心规律</h3>
+          <div class="lk-empty">这句话结构比较直接，没触发高危中文句型。说英文前顺手过三道基础安检即可：<strong>① 有没有漏主语 / 宾语 it</strong>，<strong>② 可数单数名词有没有加 a / the</strong>，<strong>③ 时态是过去翻篇（did）还是影响当下（have done）</strong>。</div>
+        </section>`;
+
+    // 3. 个人语料库相似原话对照
+    const examplesHtml = res.matchedExamples.length
+      ? `<section class="block">
+          <h3>你的语料库相似原话（${res.matchedExamples.length} 条）</h3>
+          <div class="ex-list">
+            ${res.matchedExamples
+              .map((ex, idx) => {
+                const tags = (ex.sharedRuleIds || [])
+                  .map((rid) => {
+                    const r = rule(rid);
+                    return r ? `<button type="button" class="lk-ex-tag" data-rule="${r.id}">${r.num} ${esc(r.short)}</button>` : "";
+                  })
+                  .join("");
+                const drillBtn =
+                  ex.expressIdx !== null && ex.expressIdx !== undefined
+                    ? `<button type="button" class="link" data-ex="${ex.expressIdx}">去拆词块 →</button>`
+                    : "";
+                return `
+                  <div class="ex-card">
+                    <span class="ex-idx">${String(idx + 1).padStart(2, "0")}</span>
+                    <div class="ex-body">
+                      <div class="lk-ex-meta"><span class="lk-ex-tags">${tags}</span>${drillBtn}</div>
+                      <p class="ex-cn">${highlightSharedTerms(ex.cn, ex.sharedTerms)}</p>
+                      <p class="ex-en">${fmtMd(ex.en)}</p>
+                      ${ex.note ? `<p class="ex-note">${fmtMd(ex.note)}</p>` : ""}
+                    </div>
+                  </div>`;
+              })
+              .join("")}
+          </div>
+        </section>`
+      : "";
+
+    resBox.innerHTML = annotatedHtml + rulesHtml + examplesHtml;
+  }
+
   // ---------- 网址记住位置 ----------
   function saveHash() {
     let h = S.view;
     if (S.view === "express") h += "/" + (S.ex + 1) + (S.open ? (S.lang === "en" ? "/en" : "/open") : "");
     if (S.view === "read") h += "/" + (S.rd + 1) + "/" + S.lv;
     if (S.view === "rules") h += "/" + S.rule;
+    if (S.view === "lookup" && S.lkText) h += "/" + encodeURIComponent(S.lkText);
     try { history.replaceState(null, "", "#" + h); } catch (_) {}
   }
 
   function loadHash() {
-    const p = decodeURIComponent(location.hash.slice(1)).split("/");
-    if (!["express", "read", "rules"].includes(p[0])) return;
-    S.view = p[0];
+    const raw = location.hash.slice(1);
+    const slash = raw.indexOf("/");
+    const head = slash === -1 ? raw : raw.slice(0, slash);
+    const rest = slash === -1 ? "" : raw.slice(slash + 1);
+    if (!["express", "read", "rules", "lookup"].includes(head)) return;
+    S.view = head;
+    if (head === "lookup") {
+      if (rest) {
+        try { S.lkText = decodeURIComponent(rest); } catch (_) { S.lkText = rest; }
+      }
+      return;
+    }
+    const p = decodeURIComponent(raw).split("/");
     if (p[0] === "express") {
       const i = +p[1] - 1;
       if (C.express[i]) S.ex = i;
@@ -347,7 +528,7 @@
 
   // ---------- 事件 ----------
   document.addEventListener("click", (e) => {
-    const t = e.target.closest("[data-view],[data-rule],[data-ex],[data-lang],[data-lv]");
+    const t = e.target.closest("[data-view],[data-rule],[data-ex],[data-lang],[data-lv],[data-lk-sample],[data-hl-idx],[data-lk-focus-rule]");
     if (!t) return;
     const d = t.dataset;
     if (d.view) go(d.view);
@@ -355,6 +536,34 @@
     else if (d.ex !== undefined) { S.stageFilter = "ALL"; setEx(+d.ex); go("express"); }
     else if (d.lang) { if (S.lang !== d.lang) { S.lang = d.lang; renderChips(true); saveHash(); } }
     else if (d.lv) { S.lv = +d.lv; renderRead(); saveHash(); }
+    else if (d.lkSample !== undefined) { runLookup(LK_SAMPLES[+d.lkSample] || ""); }
+    else if (d.hlIdx !== undefined) {
+      S.lkActiveHl = +d.hlIdx;
+      S.lkActiveRule = d.hlRule || null;
+      renderLookup();
+    } else if (d.lkFocusRule) {
+      S.lkActiveRule = d.lkFocusRule;
+      const res = window.SentenceMatcher.analyze(S.lkText);
+      const foundIdx = res.highlights.findIndex((h) => h.ruleId === d.lkFocusRule);
+      if (foundIdx >= 0) S.lkActiveHl = foundIdx;
+      renderLookup();
+    }
+  });
+
+  $("#lk-go").addEventListener("click", () => runLookup($("#lk-input").value));
+  $("#lk-clear").addEventListener("click", () => {
+    runLookup("");
+    $("#lk-input").focus();
+  });
+  $("#lk-input").addEventListener("input", () => {
+    autoResizeLookup();
+    $("#lk-clear").hidden = !$("#lk-input").value.trim();
+  });
+  $("#lk-input").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      runLookup($("#lk-input").value);
+    }
   });
 
   $("#ex-prev").addEventListener("click", () => stepEx(-1));
@@ -368,6 +577,7 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target && e.target.closest && e.target.closest("input,textarea,select")) return;
     const k = e.key;
     if (S.view === "express") {
       if (k === "ArrowRight") stepEx(1);

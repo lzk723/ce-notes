@@ -217,13 +217,124 @@ main.wide { max-width: 980px; }
 .rule-nav button { font-size: 14px; color: var(--ink2); padding: 6px 0; }
 .rule-nav button:hover { color: var(--accent); }
 
+/* 查句 */
+.lookup-box {
+  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  padding: 16px 18px 12px; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.lookup-box:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(47, 75, 209, 0.08);
+}
+.lookup-box textarea {
+  width: 100%; border: 0; outline: none; resize: none; background: transparent;
+  font: inherit; font-size: 17px; line-height: 1.65; color: var(--ink);
+  min-height: 56px;
+}
+.lookup-box textarea::placeholder { color: #b5b8bf; }
+.lookup-actions {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--soft);
+}
+.lookup-hint { font-size: 12px; color: var(--mute); }
+.lookup-btns { display: flex; align-items: center; gap: 10px; }
+.btn-sm { padding: 7px 18px; font-size: 13.5px; }
+.btn-ghost { font-size: 13px; color: var(--mute); padding: 6px 10px; border-radius: 999px; }
+.btn-ghost:hover { color: var(--ink); background: var(--soft); }
+
+.lk-samples { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lk-samples-label { font-size: 12px; color: var(--mute); margin-right: 4px; }
+.lk-sample-btn {
+  font-size: 13px; color: var(--ink2); background: var(--soft);
+  padding: 5px 12px; border-radius: 999px; transition: background 0.15s, color 0.15s;
+}
+.lk-sample-btn:hover { background: var(--accent-soft); color: var(--accent); }
+
+/* 标注后的原句展示 */
+.lk-annotated {
+  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  padding: 20px 22px; font-size: 21px; line-height: 1.95; color: var(--ink);
+}
+.hl {
+  display: inline; padding: 2px 6px; margin: 0 1px; border-radius: 6px;
+  background: var(--amber-soft); color: var(--amber);
+  border-bottom: 2px solid var(--amber-line); font-weight: 600;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.hl:hover { background: #fbe8c8; }
+.hl.active {
+  background: var(--accent-soft); color: var(--accent);
+  border-bottom-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(47, 75, 209, 0.14);
+}
+.lk-hl-tip {
+  margin-top: 14px; padding: 14px 16px; border-radius: 10px;
+  background: var(--accent-soft); border-left: 3px solid var(--accent);
+  font-size: 14.5px; line-height: 1.65; color: var(--ink);
+}
+.lk-hl-tip-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  margin-bottom: 6px; flex-wrap: wrap;
+}
+.lk-hl-badge { font-size: 12.5px; font-weight: 600; color: var(--accent); }
+.lk-hl-phrase { font-weight: 600; color: var(--amber); margin-right: 6px; }
+
+/* 命中的核心规律卡片 */
+.lk-rule-list { display: flex; flex-direction: column; gap: 12px; }
+.lk-rule-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 12px;
+  padding: 16px 18px; transition: border-color 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+.lk-rule-card:hover { border-color: #d2d6e4; }
+.lk-rule-card.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(47, 75, 209, 0.1);
+}
+.lk-rule-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.lk-rule-name { font-size: 15.5px; font-weight: 600; color: var(--ink); }
+.lk-rule-num { color: var(--accent); margin-right: 6px; font-variant-numeric: tabular-nums; }
+.lk-triggers { display: inline-flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.lk-trig {
+  font-size: 12px; padding: 2px 8px; border-radius: 999px;
+  background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-line);
+}
+.lk-rule-tip { font-size: 14.5px; color: var(--ink); margin-top: 10px; line-height: 1.65; }
+.lk-rule-spine { font-size: 13.5px; color: var(--mute); margin-top: 6px; line-height: 1.55; }
+
+/* 相似原话列表 */
+.lk-ex-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+.lk-ex-tags { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.lk-ex-tag {
+  font-size: 12px; padding: 2px 8px; border-radius: 6px;
+  background: var(--soft); color: var(--ink2);
+}
+.lk-ex-tag:hover { background: var(--accent-soft); color: var(--accent); }
+.lk-kw { background: var(--amber-soft); color: var(--amber); padding: 0 3px; border-radius: 3px; }
+.lk-empty {
+  padding: 18px 20px; border-radius: 12px; background: #fff; border: 1px solid var(--line);
+  font-size: 14.5px; color: var(--ink2); line-height: 1.7;
+}
+.lk-more-rules { margin-top: 12px; border-top: 0; padding: 6px 0 0; }
+.lk-more-rules summary { font-size: 13.5px; color: var(--mute); padding: 6px 2px; }
+.lk-more-rules summary:hover { color: var(--accent); }
+.lk-more-rules .lk-rule-list { margin-top: 10px; }
+
 .keys { padding: 16px 24px 40px; text-align: center; font-size: 12px; color: var(--mute); }
 
 @media (max-width: 760px) {
-  main { padding-top: 36px; }
+  .bar-inner { padding: 0 16px; }
+  .tabs { gap: 16px; }
+  main { padding: 32px 16px 64px; }
   .cn-big { font-size: 24px; }
   .en-big { font-size: 20px; }
   .rule-title { font-size: 25px; }
+  .lookup-box { padding: 14px 14px 10px; }
+  .lookup-hint { display: none; }
+  .lk-sample-btn { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lk-annotated { font-size: 18px; padding: 14px 16px; }
   .rules-layout { grid-template-columns: 1fr; gap: 32px; }
   .rule-list { position: static; max-height: none; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
   .keys { display: none; }

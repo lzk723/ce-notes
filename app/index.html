@@ -16,6 +16,7 @@
         <button data-view="express">表达</button>
         <button data-view="read">阅读</button>
         <button data-view="rules">规律</button>
+        <button data-view="lookup">查句</button>
       </nav>
     </div>
   </header>
@@ -109,12 +110,31 @@
         <article id="rule-detail" class="rule-detail"></article>
       </div>
     </section>
+
+    <!-- 查句：输入中文句子 → 突出值得注意的词 + 对应规律 + 相似原话 -->
+    <section id="view-lookup" class="view" hidden>
+      <p class="label">输入你想说的中文句子</p>
+      <div class="lookup-box">
+        <textarea id="lk-input" rows="2" placeholder="输入一句你想说的中文，自动标出值得注意的词、对应规律和相似原话…"></textarea>
+        <div class="lookup-actions">
+          <span class="lookup-hint">回车分析 · 纯本地检索，零延迟</span>
+          <div class="lookup-btns">
+            <button id="lk-clear" class="btn-ghost" hidden>清空</button>
+            <button id="lk-go" class="btn-primary btn-sm">分析句子</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="lk-samples" class="lk-samples"></div>
+      <div id="lk-result" hidden></div>
+    </section>
   </main>
 
   <footer id="keys" class="keys"></footer>
 
   <script src="rules-data.js"></script>
   <script src="content.js"></script>
+  <script src="matcher.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
