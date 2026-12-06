@@ -2,6 +2,13 @@
   "use strict";
 
   const C = window.CONTENT;
+  // 按关卡摆放顺序重排 C.rules，并自动生成连续序号 01..N（内部 id 保持稳定不破坏关联）
+  const stageOrder = new Map(C.stages.map((st, idx) => [st.id, idx]));
+  C.rules.sort((a, b) => (stageOrder.get(a.stage) - stageOrder.get(b.stage)));
+  C.rules.forEach((r, idx) => {
+    r.num = String(idx + 1).padStart(2, "0");
+  });
+
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => Array.from(document.querySelectorAll(s));
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
